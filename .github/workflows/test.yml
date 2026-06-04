@@ -29,8 +29,5 @@ jobs:
       - name: Verify Java version
         run: java -version
 
-      - name: Make Maven Wrapper executable
-        run: chmod +x mvnw
-
       - name: Run tests
-        run: ./mvnw test
+        run: mvn test
