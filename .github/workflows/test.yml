@@ -1,0 +1,29 @@
+on:
+  push:
+    branches:
+      - main
+
+    jobs:
+      test:
+        name: Test on Java ${{ matrix.java-version }}
+        runs-on: ubuntu-latest
+
+        strategy:
+          fail-fast: false
+          matrix:
+            java-version: [11, 17, 21]
+
+        steps:
+          - name: Checkout source
+            uses: actions/checkout@v4
+
+          - name: Set up Java ${{ matrix.java-version }}
+            uses: actions/setup-java@v4
+            with:
+              java-version: ${{ matrix.java-version }}
+
+          - name: Verify Java version
+            run: java -version
+
+          - name: Run tests
+            run: ./mvnw test
